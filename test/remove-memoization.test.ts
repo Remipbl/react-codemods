@@ -340,3 +340,28 @@ describe("remove-memoization", () => {
 		});
 	});
 });
+
+describe("memo with custom comparison", () => {
+	it("should skip memo() when it has a comparison function", () => {
+		const input = `
+			import { memo } from 'react';
+			const MyComponent = memo(({ name }) => {
+				return <div>{name}</div>;
+			}, (prev, next) => prev.name === next.name);
+		`;
+		const output = run(input);
+		// Should not transform — memo with areEqual must be preserved
+		expect(output).toBeUndefined();
+	});
+
+	it("should still remove memo() without comparison function", () => {
+		const input = `
+			import { memo } from 'react';
+			const MyComponent = memo(({ name }) => {
+				return <div>{name}</div>;
+			});
+		`;
+		const output = run(input);
+		expect(output).not.toContain("memo(");
+	});
+});

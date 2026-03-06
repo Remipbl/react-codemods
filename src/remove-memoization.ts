@@ -213,6 +213,14 @@ export default function transform(
 	root
 		.find(j.CallExpression)
 		.filter((path) => getHookName(j, path, importDecl) !== null)
+		.filter((path) => {
+			const hookName = getHookName(j, path, importDecl);
+			// Skip memo() with custom comparison function (2nd argument)
+			if (hookName === "memo" && path.value.arguments.length > 1) {
+				return false;
+			}
+			return true;
+		})
 		.replaceWith((path) => {
 			isDirty = true;
 

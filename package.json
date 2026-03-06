@@ -1,0 +1,20 @@
+{
+  "name": "react-codemods",
+  "version": "0.1.0",
+  "description": "React codemods for React Compiler migration",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "lint": "biome check src/ test/",
+    "lint:fix": "biome check --write src/ test/",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/jscodeshift": "^0.12.0",
+    "jscodeshift": "^17.1.2",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
